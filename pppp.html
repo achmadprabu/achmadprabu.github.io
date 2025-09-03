@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Mas Hasan</title>
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            color: #333;
+            position: relative;
+            background: #f8f9fa;
+        }
+        
+        /* Custom Scrollbar - Perbaikan untuk menghindari scroll bar ganda */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #e75480, #ff6b6b);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #d43d6d, #ff5252);
+        }
+        
+        /* Menghilangkan scrollbar default di Firefox */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #e75480 #f1f1f1;
+        }
+        
+        /* Menghilangkan scrollbar di IE dan Edge */
+        body {
+            -ms-overflow-style: none;
+        }
+        
+        /* Halaman Awal - Splash Screen */
+        .splash-page {
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: all 0.8s ease;
+            overflow: hidden;
+        }
+        
+        .splash-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .splash-title {
+            color: white;
+            font-size: 5rem;
+            margin-bottom: 30px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease, textGlow 2s infinite alternate;
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Efek Partikel di sekitar judul */
+        .splash-title:before, .splash-title:after {
+            content: '✨';
+            position: absolute;
+            font-size: 2.5rem;
+            animation: emojiFloat 3s infinite alternate ease-in-out;
+        }
+        
+        .splash-title:before {
+            left: -80px;
+            top: 10px;
+            animation-delay: 0.2s;
+        }
+        
+        .splash-title:after {
+            right: -80px;
+            top: 10px;
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes textGlow {
+            from { 
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 
+                           0 0 20px rgba(231, 84, 128, 0.6);
+            }
+            to { 
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 
+                           0 0 30px rgba(231, 84, 128, 0.8),
+                           0 0 40px rgba(231, 84, 128, 0.6);
+            }
+        }
+        
+        .splash-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .enter-btn {
+            background: linear-gradient(45deg, #e75480, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(231, 84, 128, 0.4);
+            animation: buttonPulse 2s infinite, buttonFloat 3s infinite alternate ease-in-out;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+        
+        .enter-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .enter-btn:hover:before {
+            left: 100%;
+        }
+        
+        @keyframes buttonPulse {
+            0% { box-shadow: 0 10px 30px rgba(231, 84, 128, 0.4); }
+            50% { box-shadow: 0 10px 40px rgba(231, 84, 128, 0.8); }
+            100% { box-shadow: 0 10px 30px rgba(231, 84, 128, 0.4); }
+        }
+        
+        @keyframes buttonFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-5px); }
+        }
+        
+        .enter-btn:hover {
+            background: linear-gradient(45deg, #d43d6d, #ff5252);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(231, 84, 128, 0.6);
+        }
+        
+        /* Efek Bintang Berkedip untuk Splash Screen */
+        .splash-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .splash-star {
+            position: absolute;
+            background-color: white;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: twinkle 3s infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        /* Efek Kembang Api untuk Splash Screen */
+        .splash-firework {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.8);
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        .splash-firework-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: fireworkExplode 1.5s ease-out forwards;
+        }
+        
+        @keyframes fireworkExplode {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty));
+                opacity: 0;
+            }
+        }
+        
+        /* Halaman Ulang Tahun - Scrollable Mewah */
+        .birthday-page {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s ease;
+        }
+        
+        .birthday-page.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Animasi Scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .zoom-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Efek Bintang Berkedip */
+        .twinkling-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: twinkle 3s infinite alternate;
+        }
+        
+        /* Efek Kembang Api */
+        .firework {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.8);
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        .firework-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: fireworkExplode 1.5s ease-out forwards;
+        }
+        
+        /* Hero Section - Background Harapan yang Bersinar */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Efek Cahaya Bintang untuk Hero Section */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: starPulse 8s infinite alternate;
+            z-index: 1;
+        }
+        
+        /* Efek Shooting Stars */
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+            animation: shootingStar 3s linear infinite;
+        }
+        
+        .shooting-star::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.8));
+            transform: translateX(-100px);
+        }
+        
+        @keyframes shootingStar {
+            0% {
+                transform: translateX(0) translateY(0);
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-300px) translateY(300px);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes starPulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            position: relative;
+            max-width: 800px;
+        }
+        
+        .hero-title {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease, textGlow 2s infinite alternate;
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Efek Partikel di sekitar judul */
+        .hero-title:before, .hero-title:after {
+            content: '✨';
+            position: absolute;
+            font-size: 2rem;
+            animation: emojiFloat 3s infinite alternate ease-in-out;
+        }
+        
+        .hero-title:before {
+            left: -60px;
+            top: 10px;
+            animation-delay: 0.2s;
+        }
+        
+        .hero-title:after {
+            right: -60px;
+            top: 10px;
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes emojiFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+        
+        .hero-subtitle {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease 0.3s both, textGlow 2s infinite alternate 0.3s;
+        }
+        
+        .hero-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        /* Floating Balloons di foreground */
+        .floating-balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            animation: floatBalloon 15s infinite ease-in-out;
+            z-index: 2;
+            opacity: 0.8;
+        }
+        
+        .floating-balloon:before {
+            content: "";
+            position: absolute;
+            width: 5px;
+            height: 40px;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .floating-balloon:after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: inherit;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+        }
+        
+        .floating-balloon:nth-child(1) {
+            background: #ff6b6b;
+            left: 10%;
+            animation-duration: 18s;
+        }
+        
+        .floating-balloon:nth-child(1):before {
+            background: #ff6b6b;
+        }
+        
+        .floating-balloon:nth-child(2) {
+            background: #48dbfb;
+            left: 20%;
+            animation-duration: 22s;
+            animation-delay: 2s;
+        }
+        
+        .floating-balloon:nth-child(2):before {
+            background: #48dbfb;
+        }
+        
+        .floating-balloon:nth-child(3) {
+            background: #1dd1a1;
+            left: 30%;
+            animation-duration: 20s;
+            animation-delay: 1s;
+        }
+        
+        .floating-balloon:nth-child(3):before {
+            background: #1dd1a1;
+        }
+        
+        .floating-balloon:nth-child(4) {
+            background: #feca57;
+            left: 70%;
+            animation-duration: 25s;
+            animation-delay: 3s;
+        }
+        
+        .floating-balloon:nth-child(4):before {
+            background: #feca57;
+        }
+        
+        .floating-balloon:nth-child(5) {
+            background: #ff9ff3;
+            left: 80%;
+            animation-duration: 19s;
+            animation-delay: 4s;
+        }
+        
+        .floating-balloon:nth-child(5):before {
+            background: #ff9ff3;
+        }
+        
+        .floating-balloon:nth-child(6) {
+            background: #54a0ff;
+            left: 90%;
+            animation-duration: 23s;
+            animation-delay: 5s;
+        }
+        
+        .floating-balloon:nth-child(6):before {
+            background: #54a0ff;
+        }
+        
+        @keyframes floatBalloon {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(20deg); }
+        }
+        
+        /* Cake Section - Background Kehangatan dan Kebahagiaan */
+        .cake-section {
+            padding: 100px 20px;
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            position: relative;
+            margin-top: -50px;
+            padding-top: 150px;
+            border-radius: 30px 30px 0 0;
+            z-index: 5;
+        }
+        
+        /* Efek Sprinkle untuk Cake Section */
+        .sprinkle {
+            position: absolute;
+            width: 8px;
+            height: 3px;
+            border-radius: 2px;
+            z-index: 1;
+            animation: sprinkleFall linear infinite;
+        }
+        
+        @keyframes sprinkleFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            color: #e75480;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            animation: titlePulse 2s infinite alternate;
+        }
+        
+        @keyframes titlePulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #e75480, #ff6b6b);
+            border-radius: 2px;
+        }
+        
+        .section-description {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .cake-container {
+            margin: 50px auto;
+            position: relative;
+            width: 300px;
+            height: 200px;
+        }
+        
+        .cake {
+            width: 250px;
+            height: 180px;
+            margin: 0 auto;
+            position: relative;
+            animation: cakeBounce 3s infinite alternate;
+        }
+        
+        @keyframes cakeBounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+        
+        .cake-base {
+            width: 250px;
+            height: 80px;
+            background: linear-gradient(to bottom, #f8c4c4, #f1a8a8);
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            bottom: 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cake-top {
+            width: 220px;
+            height: 70px;
+            background: linear-gradient(to bottom, #ff9c9c, #ff7a7a);
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            bottom: 80px;
+            left: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .candle {
+            width: 20px;
+            height: 50px;
+            background: linear-gradient(to right, #ffffff, #f0f0f0);
+            position: absolute;
+            bottom: 150px;
+            left: 115px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .flame {
+            width: 30px;
+            height: 40px;
+            background: radial-gradient(circle, #ffde59 0%, #ff9d00 70%, #ff5e00 100%);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            bottom: 200px;
+            left: 110px;
+            animation: flicker 1s infinite alternate;
+            box-shadow: 0 0 20px #ffde59, 0 0 30px #ff9d00;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: scale(0.8) rotate(2deg); opacity: 0.8; }
+        }
+        
+        .cake-decoration {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cake-decoration:nth-child(1) {
+            background: #ff6b6b;
+            top: 30px;
+            left: 40px;
+            animation: sparkle 3s infinite alternate;
+        }
+        
+        .cake-decoration:nth-child(2) {
+            background: #48dbfb;
+            top: 50px;
+            right: 50px;
+            animation: sparkle 3s infinite alternate 0.5s;
+        }
+        
+        .cake-decoration:nth-child(3) {
+            background: #1dd1a1;
+            bottom: 100px;
+            left: 60px;
+            animation: sparkle 3s infinite alternate 1s;
+        }
+        
+        .cake-decoration:nth-child(4) {
+            background: #feca57;
+            bottom: 80px;
+            right: 40px;
+            animation: sparkle 3s infinite alternate 1.5s;
+        }
+        
+        .cake-decoration:nth-child(5) {
+            background: #ff9ff3;
+            top: 20px;
+            left: 120px;
+            animation: sparkle 3s infinite alternate 2s;
+        }
+        
+        .cake-decoration:nth-child(6) {
+            background: #54a0ff;
+            bottom: 30px;
+            left: 30px;
+            animation: sparkle 3s infinite alternate 2.5s;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 10px currentColor; }
+            50% { transform: scale(1.2); opacity: 0.7; box-shadow: 0 0 20px currentColor; }
+        }
+        
+        .cake-story {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cake-story h3 {
+            color: #e75480;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .cake-story p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        /* Message Section - Perjalanan Hidup */
+        .message-section {
+            padding: 100px 20px;
+            background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%);
+            position: relative;
+            margin-top: -50px;
+            padding-top: 150px;
+            border-radius: 30px 30px 0 0;
+            z-index: 4;
+        }
+        
+        /* Efek Bubble untuk Message Section */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: bubbleRise linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes bubbleRise {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        .message-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .personal-message {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 40px;
+            position: relative;
+            padding: 0 30px;
+            animation: messageFloat 4s infinite alternate ease-in-out;
+        }
+        
+        @keyframes messageFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+        
+        .personal-message:before, .personal-message:after {
+            content: '"';
+            font-size: 4rem;
+            color: #e75480;
+            position: absolute;
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+        
+        .personal-message:before {
+            left: -10px;
+            top: -20px;
+        }
+        
+        .personal-message:after {
+            right: -10px;
+            bottom: -40px;
+        }
+        
+        .message-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .message-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .message-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .message-card h3 {
+            color: #e75480;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .message-card p {
+            color: #555;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .quote {
+            font-style: italic;
+            color: #666;
+            font-size: 1.3rem;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            animation: quoteGlow 3s infinite alternate;
+        }
+        
+        @keyframes quoteGlow {
+            from { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+            to { box-shadow: 0 10px 30px rgba(231, 84, 128, 0.2), 0 0 20px rgba(231, 84, 128, 0.1); }
+        }
+        
+        .quote:before, .quote:after {
+            content: '"';
+            font-size: 3rem;
+            color: #e75480;
+            position: absolute;
+            opacity: 0.5;
+        }
+        
+        .quote:before {
+            left: 10px;
+            top: 0;
+        }
+        
+        .quote:after {
+            right: 10px;
+            bottom: -10px;
+        }
+        
+        /* Gallery Section - Background Kenangan Berharga */
+        .gallery-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            margin-top: -50px;
+            padding-top: 150px;
+            border-radius: 30px 30px 0 0;
+            z-index: 3;
+        }
+        
+        /* Efek Polaroid untuk Gallery Section */
+        .polaroid {
+            position: absolute;
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: rotate(var(--rotate));
+            animation: polaroidFloat linear infinite;
+            z-index: 1;
+        }
+        
+        .polaroid img {
+            width: 100px;
+            height: 80px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        @keyframes polaroidFloat {
+            0% {
+                transform: translateY(100vh) rotate(var(--rotate));
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(var(--rotate));
+                opacity: 0;
+            }
+        }
+        
+        .gallery-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        .carousel-item img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+            z-index: 5;
+        }
+        
+        .carousel-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-btn:hover {
+            background: white;
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(231, 84, 128, 0.3);
+            margin: 0 8px 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active {
+            background: #e75480;
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(231, 84, 128, 0.5);
+        }
+        
+        /* Wishes Section - Background Harapan yang Tumbuh */
+        .wishes-section {
+            padding: 100px 20px;
+            background: linear-gradient(to bottom, #0ba360 0%, #3cba92 100%);
+            position: relative;
+            margin-top: -50px;
+            padding-top: 150px;
+            border-radius: 30px 30px 0 0;
+            z-index: 2;
+        }
+        
+        /* Efek Daun untuk Wishes Section */
+        .leaf {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 0 100% 0 100%;
+            animation: leafFall linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes leafFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .wishes-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .wish-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: cardFloat 4s infinite alternate ease-in-out;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .wish-card:nth-child(1) { animation-delay: 0.2s; }
+        .wish-card:nth-child(2) { animation-delay: 0.4s; }
+        .wish-card:nth-child(3) { animation-delay: 0.6s; }
+        .wish-card:nth-child(4) { animation-delay: 0.8s; }
+        
+        @keyframes cardFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+        
+        .wish-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #e75480, #ff6b6b);
+        }
+        
+        .wish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .wish-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #e75480;
+            animation: iconBounce 2s infinite alternate;
+            display: inline-block;
+        }
+        
+        @keyframes iconBounce {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.2) rotate(5deg); }
+        }
+        
+        .wish-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .wish-text {
+            color: #666;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        /* Celebration Section - Background Kegembiraan dan Perayaan */
+        .celebration-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%);
+            position: relative;
+            margin-top: -50px;
+            padding-top: 150px;
+            border-radius: 30px 30px 0 0;
+            z-index: 0;
+        }
+        
+        /* Efek Spark untuk Celebration Section */
+        .spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            animation: sparkBurst linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes sparkBurst {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .celebration-content {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .celebration-content h3 {
+            color: #ff6a00;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .celebration-content p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .celebrate-btn {
+            background: linear-gradient(45deg, #e75480, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(231, 84, 128, 0.4);
+            animation: buttonPulse 2s infinite, buttonFloat 3s infinite alternate ease-in-out;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+        
+        .celebrate-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .celebrate-btn:hover:before {
+            left: 100%;
+        }
+        
+        .celebrate-btn:hover {
+            background: linear-gradient(45deg, #d43d6d, #ff5252);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(231, 84, 128, 0.6);
+        }
+        
+        /* Footer - Background Ketenteraman dan Syukur */
+        .footer {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Efek Firefly untuk Footer */
+        .firefly {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffffcc;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px #ffffcc;
+            animation: fireflyFly linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes fireflyFly {
+            0% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty));
+                opacity: 0;
+            }
+        }
+        
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .footer-gratitude {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+        
+        .footer-gratitude h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-gratitude p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .footer-emoji {
+            font-size: 2rem;
+            animation: emojiFloat 3s infinite alternate ease-in-out;
+            margin-top: 20px;
+        }
+        
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            opacity: 0;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        /* Sparkle Effect */
+        .sparkle-effect {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 5;
+            animation: sparkleAnim 3s infinite;
+        }
+        
+        @keyframes sparkleAnim {
+            0% { transform: translate(0, 0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)); opacity: 0; }
+        }
+        
+        /* Efek Hujan Emoji */
+        .emoji-rain {
+            position: fixed;
+            font-size: 2rem;
+            z-index: 50;
+            pointer-events: none;
+            animation: emojiFall linear forwards;
+        }
+        
+        @keyframes emojiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Efek Musik */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(231, 84, 128, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .music-control:hover {
+            background: rgba(231, 84, 128, 1);
+            transform: scale(1.1);
+        }
+        
+        /* Animasi untuk balon terbang */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(10deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .splash-title {
+                font-size: 3.5rem;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .personal-message {
+                font-size: 1.2rem;
+            }
+            
+            .quote {
+                font-size: 1.1rem;
+            }
+            
+            .carousel-item img {
+                height: 300px;
+            }
+            
+            .wishes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .message-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Halaman Awal - Splash Screen -->
+    <div class="splash-page" id="splashPage">
+        <div class="splash-stars" id="splashStars"></div>
+        
+        <div class="splash-content">
+            <h1 class="splash-title">UNTUK MAS HASAN</h1>
+            <p class="splash-subtitle">Selamat Ulang Tahun! Hari ini adalah hari yang sangat spesial</p>
+            <button class="enter-btn" id="enterBtn">MASUK</button>
+        </div>
+    </div>
+    
+    <!-- Halaman Ucapan Ulang Tahun - Scrollable Mewah -->
+    <div class="birthday-page" id="birthdayPage">
+        <!-- Efek bintang berkedip -->
+        <div class="twinkling-stars" id="twinklingStars"></div>
+        
+        <!-- Hero Section - Harapan yang Bersinar -->
+        <section class="hero-section" id="heroSection">
+            <div class="floating-balloon"></div>
+            <div class="floating-balloon"></div>
+            <div class="floating-balloon"></div>
+            <div class="floating-balloon"></div>
+            <div class="floating-balloon"></div>
+            <div class="floating-balloon"></div>
+            
+            <div class="hero-content">
+                <h1 class="hero-title" id="heroTitle">SELAMAT ULANG TAHUN</h1>
+                <p class="hero-subtitle">Hari ini adalah hari yang sangat spesial</p>
+                <p class="hero-description">
+                    Di setiap detik kehidupan Mas Hasan, ada kisah yang indah untuk diceritakan. 
+                    Hari ini, kita merayakan babak baru dalam perjalanan Mas Hasan yang luar biasa. 
+                    Setiap tahun yang berlalu bukan hanya menambah angka, 
+                    tetapi juga memperkaya warna dalam kanvas kehidupan Mas Hasan.
+                </p>
+            </div>
+            
+            <div class="scroll-indicator">↓</div>
+        </section>
+        
+        <!-- Cake Section - Kehangatan dan Kebahagiaan -->
+        <section class="cake-section" id="cakeSection">
+            <div class="section-container fade-in">
+                <h2 class="section-title">Kue Ulang Tahun</h2>
+                <p class="section-description">
+                    Simbol kehangatan dan kebahagiaan yang menyertai setiap tahun dalam hidup Mas Hasan. 
+                    Setiap lilin yang menyala mewakili harapan dan impian yang terus bersinar untuk Mas Hasan.
+                </p>
+                
+                <div class="cake-container fade-in">
+                    <div class="cake">
+                        <div class="cake-base"></div>
+                        <div class="cake-top"></div>
+                        <div class="candle"></div>
+                        <div class="flame"></div>
+                        <div class="cake-decoration"></div>
+                        <div class="cake-decoration"></div>
+                        <div class="cake-decoration"></div>
+                        <div class="cake-decoration"></div>
+                        <div class="cake-decoration"></div>
+                        <div class="cake-decoration"></div>
+                    </div>
+                </div>
+                
+                <div class="cake-story fade-in">
+                    <h3>Cerita di Balik Kue Ulang Tahun</h3>
+                    <p>
+                        Kue ulang tahun bukan sekadar makanan manis, tetapi simbol dari kehangatan 
+                        kasih dan perhatian dari orang-orang terkasih. Setiap lapisan kue mewakili 
+                        lapisan kehidupan yang telah Mas Hasan lalui, setiap hiasan adalah kenangan indah 
+                        yang terukir, dan lilin yang menyala adalah harapan yang terus menyinari 
+                        jalan Mas Hasan ke depan. Saat Mas Hasan meniup lilin, bukan hanya angka yang bertambah, 
+                        tetapi juga kebijaksanaan, pengalaman, dan kasih sayang dalam hati Mas Hasan.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Message Section - Perjalanan Hidup -->
+        <section class="message-section" id="messageSection">
+            <div class="message-content">
+                <h2 class="section-title slide-in-left">Pesan Spesial</h2>
+                <p class="section-description">
+                    Setiap gelembung membawa cerita dan pelajaran berharga dalam perjalanan hidup Mas Hasan. 
+                    Seperti gelembung yang naik, setiap pengalaman mengangkat Mas Hasan menjadi lebih baik.
+                </p>
+                
+                <p class="personal-message slide-in-right" id="personalMessage">
+                    Hari ini adalah hari yang sangat spesial, karena di hari ini lah seseorang yang luar biasa seperti Mas Hasan hadir ke dunia. 
+                    Kami sangat beruntung mengenal Mas Hasan dan menjadi bagian dari perjalanan hidup Mas Hasan.
+                </p>
+                
+                <div class="message-cards fade-in">
+                    <div class="message-card">
+                        <h3>Umy</h3>
+                        <p>
+                            YAUMUL MILAD Mas hasan 🎁🎉🎊🎈<br>
+                            Barokallahu fii umrik, smg sehat selalu, rezekinya makin lancar melimpah ruah dan berkah, bismillah segera mempunyai keturunan yg sholih sholihah sehat jasmani rohaninya, tetap jadi zawji dan calon abah yg sholih kebanggaan zawjati dan sholih sholihahnya, sukses dunia akhirat dan sakinah mawaddah warahmah till jannah bersama kelg tercinta, Aamiin Yaa Rabbal Aalamiin😇🤲🥰
+                        </p>
+                    </div>
+                    
+                    <div class="message-card">
+                        <h3>Kak Churin</h3>
+                        <p>
+                            Barakallah fii umrik mas hasan, semoga panjang umur, sehat selalu, makin sukses, dimudahkan segala urusannya, bikin lancar rezekinya, semoga apa yang diharapkan segera dikabulkan Allah, jadi keluarga yg sakinah mawaddah warohmah selamanya, diberikan keturunan yg sholih dan sholihah, makin sayang kak vira, umy, dan adik-adik imut yg. aamiin
+                        </p>
+                    </div>
+                    
+                    <div class="message-card">
+                        <h3>Mas Dhani</h3>
+                        <p>
+                            Selamat bertambah umur mas hasan. semoga di umur yang semakin bertambah dan berkurang ini, mas hasan jadi pribadi yang lebih baik, jadi suami yang lebih baik, jadi calon bapak calon bapak yang lebih baik, jadi kakak yang lebih baik, dan semoga di tahun ini banyak keberkahan buat mas hasan dan keluarga. semoga panjang umur dan sehat selalu, lancar rezekinya, dan selalu diberkahi Allah, aamiin
+                        </p>
+                    </div>
+                    
+                    <div class="message-card">
+                        <h3>Fathir</h3>
+                        <p>
+                            Selamat ulang tahun, MAS HASAN!!! Semoga mas Hasan selalu penuh kebahagiaan, kesehatan, dan keberkahan. Semoga impian mas Hasan tercapai, rezekinya dilancarkan, dan paling penting kasih aku ponakan kembar tigaa. ROWRRRR
+                        </p>
+                    </div>
+                    
+                    <div class="message-card">
+                        <h3>Kak Vira</h3>
+                        <p>
+                            HAPPY BIRTHDAY SUAMIKUUUU<br>
+                            Semogaa umurnya berkahhh sehat selalu<br>
+                            Semoga selalu dilimpahi berkah rahmat dan ridho Allahh<br>
+                            Semogaa dilimpahkan rezeki yang berkah dan melimpahh dari Allah<br>
+                            Semogaa selalu menyayangikuuuu sampaiii menutup mataaaa<br>
+                            Aamiin
+                        </p>
+                    </div>
+                    
+                    <div class="message-card">
+                        <h3>Kak Rachma</h3>
+                        <p>
+                            Selamat ulangtahun mas hasan🎉🎊🥳 semoga panjang umur, sehat selalu, makin lancar rezekinya, semakin sayang keluarga, dimudahkan segala urusannya dan selalu dalam lindungan Allah SWT, aamiin aamiin yarabbal aalamiin😇
+                        </p>
+                    </div>
+                    
+                    <div class="message-card">
+                        <h3>Rangga</h3>
+                        <p>
+                            Selamat ulang tahun ke-27 mas Hasan 🎉. Semoga panjang umur, selalu dalam lindungan Allah, diberi kesehatan, kebahagiaan, serta kesuksesan dalam setiap langkahnya.💙
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="quote zoom-in" id="inspirationalQuote">
+                    "Mas Hasan, usia bukanlah tentang berapa tahun Mas Hasan hidup, tapi berapa banyak kenangan indah yang Mas Hasan ciptakan."
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Section - Kenangan Berharga -->
+        <section class="gallery-section" id="gallerySection">
+            <div class="section-container">
+                <h2 class="section-title fade-in">Foto Kenangan</h2>
+                <p class="section-description">
+                    Setiap foto mengabadikan momen tak terlupakan dalam perjalanan hidup Mas Hasan. 
+                    Kenangan adalah harta yang paling berharga yang tak akan pernah pudar untuk Mas Hasan.
+                </p>
+                
+                <div class="gallery-container fade-in">
+                    <div class="carousel">
+                        <div class="carousel-inner" id="carouselInner">
+                            <div class="carousel-item">
+                                <img src="foto1.jpeg" alt="Kenangan 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto2.jpeg" alt="Kenangan 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto3.jpeg" alt="Kenangan 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto4.jpeg" alt="Kenangan 4">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto5.jpeg" alt="Kenangan 5">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto6.jpeg" alt="Kenangan 6">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto7.jpeg" alt="Kenangan 7">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto8.jpeg" alt="Kenangan 8">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="foto9.jpeg" alt="Kenangan 9">
+                            </div>
+                        </div>
+                        <div class="carousel-nav">
+                            <button class="carousel-btn" id="prevBtn">❮</button>
+                            <button class="carousel-btn" id="nextBtn">❯</button>
+                        </div>
+                    </div>
+                    <div class="carousel-indicators" id="indicators">
+                        <div class="indicator active" data-slide="0"></div>
+                        <div class="indicator" data-slide="1"></div>
+                        <div class="indicator" data-slide="2"></div>
+                        <div class="indicator" data-slide="3"></div>
+                        <div class="indicator" data-slide="4"></div>
+                        <div class="indicator" data-slide="5"></div>
+                        <div class="indicator" data-slide="6"></div>
+                        <div class="indicator" data-slide="7"></div>
+                        <div class="indicator" data-slide="8"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Wishes Section - Harapan yang Tumbuh -->
+        <section class="wishes-section" id="wishesSection">
+            <div class="wishes-container">
+                <h2 class="section-title fade-in">Harapan Spesial</h2>
+                <p class="section-description">
+                    Seperti daun yang berguguran, harapan Mas Hasan akan tumbuh dan berkembang indah. 
+                    Setiap harapan adalah benih yang akan tumbuh menjadi pohon kehidupan yang subur untuk Mas Hasan.
+                </p>
+                
+                <div class="wishes-grid">
+                    <div class="wish-card fade-in">
+                        <div class="wish-icon">🌟</div>
+                        <h3 class="wish-title">Impian Terwujud</h3>
+                        <p class="wish-text">
+                            Semoga semua impian dan cita-cita Mas Hasan menjadi kenyataan dalam waktu dekat. 
+                            Setiap mimpi di malam hari menjadi jalan di siang hari, 
+                            dan setiap usaha Mas Hasan membuahkan hasil yang manis.
+                        </p>
+                    </div>
+                    
+                    <div class="wish-card fade-in">
+                        <div class="wish-icon">😊</div>
+                        <h3 class="wish-title">Kebahagiaan</h3>
+                        <p class="wish-text">
+                            Semoga setiap hari Mas Hasan dipenuhi dengan tawa, kebahagiaan, dan momen berharga. 
+                            Bahagia bukanlah tujuan, tetapi perjalanan. 
+                            Nikmati setiap langkah Mas Hasan dalam perjalanan indah ini.
+                        </p>
+                    </div>
+                    
+                    <div class="wish-card fade-in">
+                        <div class="wish-icon">💪</div>
+                        <h3 class="wish-title">Kesehatan</h3>
+                        <p class="wish-text">
+                            Semoga kesehatan selalu menyertai Mas Hasan dalam setiap langkah perjalanan hidup. 
+                            Dengan tubuh yang sehat, Mas Hasan dapat terus mengejar impian 
+                            dan menciptakan kenangan indah bersama orang terkasih.
+                        </p>
+                    </div>
+                    
+                    <div class="wish-card fade-in">
+                        <div class="wish-icon">🌈</div>
+                        <h3 class="wish-title">Keberkahan</h3>
+                        <p class="wish-text">
+                            Semoga keberkahan selalu mengalir dalam kehidupan Mas Hasan dan keluarga. 
+                            Keberkahan bukan hanya tentang materi, tetapi juga tentang ketenangan, 
+                            kebijaksanaan, dan kasih sayang yang melimpah untuk Mas Hasan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Celebration Section - Background Kegembiraan dan Perayaan -->
+        <section class="celebration-section" id="celebrationSection">
+            <div class="section-container zoom-in">
+                <h2 class="section-title">Rayakan Bersama!</h2>
+                <p class="section-description">
+                    Setiap percikan melambangkan kegembiraan yang meledak dalam hati. 
+                    Saatnya Mas Hasan merayakan kehidupan yang indah dan semua berkah yang telah Mas Hasan terima.
+                </p>
+                
+                <div class="celebration-content">
+                    <h3>Waktu untuk Merayakan</h3>
+                    <p>
+                        Setelah melalui berbagai perjalanan dan merenungkan banyak hal, 
+                        saatnya untuk Mas Hasan merayakan hidup yang indah ini. 
+                        Perayaan bukan hanya tentang pesta, tetapi tentang penghargaan 
+                        terhadap setiap berkah, setiap pelajaran, dan setiap momen berharga 
+                        yang telah membuat Mas Hasan menjadi diri Mas Hasan yang sekarang.
+                    </p>
+                    <p style="margin-top: 20px; font-style: italic; line-height: 1.8;">
+                        Semoga tahun ini bukan sekadar pengulangan dari yang lalu,<br>
+                        bukan hanya putaran waktu yang berjalan tanpa arah baru.<br>
+                        Jarum jam mungkin berdetak dengan irama yang sama,<br>
+                        fajar pun selalu menyingkap tirai dari sisi yang sama.<br>
+                        Namun di balik ritme yang berulang, semesta selalu membuka jalannya untuk Mas Hasan.<br>
+                        Langkah Mas Hasan tak lagi tersesat, karena setiap tapak Mas Hasan kini lebih kuat.<br>
+                        Percayalah, tahun ini akan menjadi perjalanan yang lebih indah,<br>
+                        penuh makna, penuh harapan, dan penuh keberkahan.<br>
+                        Selamat ulang tahun, Mas Hasan
+                    </p>
+                </div>
+                
+                <button class="celebrate-btn" id="celebrateBtn">Rayakan Sekarang</button>
+            </div>
+        </section>
+        
+        <!-- Footer - Background Ketenteraman dan Syukur -->
+        <footer class="footer" id="footer">
+            <div class="footer-content">
+                <p class="footer-text">Dibuat dengan penuh kasih untuk Mas Hasan</p>
+                <p class="footer-text">Dalam ketenangan, kita bersyukur atas setiap anugerah hidup Mas Hasan</p>
+                
+                <div class="footer-gratitude">
+                    <h3>Ucapan Terima Kasih</h3>
+                    <p>
+                        Terima kasih Mas Hasan telah menjadi bagian dari kehidupan banyak orang. 
+                        Dengan kebaikan, senyum, dan kasih sayang yang Mas Hasan bagikan, 
+                        Mas Hasan telah membuat dunia menjadi tempat yang lebih indah. 
+                        Di hari ulang tahun Mas Hasan ini, kami ingin mengucapkan terima kasih 
+                        atas segala hal baik yang telah Mas Hasan lakukan dan teruslah bersinar, 
+                        karena cahaya Mas Hasan sangat berarti bagi kita semua.
+                    </p>
+                </div>
+                
+                <div class="footer-emoji">🎂🎈🎁🥳🎊</div>
+            </div>
+        </footer>
+        
+        <!-- Kontrol Musik -->
+        <div class="music-control" id="musicControl">🔊</div>
+    </div>
+    
+    <audio id="birthdayMusic" loop>
+        <source src="audiojirr.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Mendapatkan elemen DOM
+        const splashPage = document.getElementById('splashPage');
+        const birthdayPage = document.getElementById('birthdayPage');
+        const enterBtn = document.getElementById('enterBtn');
+        const celebrateBtn = document.getElementById('celebrateBtn');
+        const heroTitle = document.getElementById('heroTitle');
+        const personalMessage = document.getElementById('personalMessage');
+        const inspirationalQuote = document.getElementById('inspirationalQuote');
+        const birthdayMusic = document.getElementById('birthdayMusic');
+        const splashStars = document.getElementById('splashStars');
+        const twinklingStars = document.getElementById('twinklingStars');
+        const musicControl = document.getElementById('musicControl');
+        const heroSection = document.getElementById('heroSection');
+        const cakeSection = document.getElementById('cakeSection');
+        const messageSection = document.getElementById('messageSection');
+        const gallerySection = document.getElementById('gallerySection');
+        const wishesSection = document.getElementById('wishesSection');
+        const celebrationSection = document.getElementById('celebrationSection');
+        const footer = document.getElementById('footer');
+        
+        // Carousel elements
+        const carouselInner = document.getElementById('carouselInner');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const indicators = document.querySelectorAll('.indicator');
+        
+        let currentSlide = 0;
+        const totalSlides = 9; // Updated to 9 slides
+        let isMusicPlaying = false;
+        
+        // Event listener untuk tombol Masuk
+        enterBtn.addEventListener('click', function() {
+            // Membuat efek kembang api yang meriah
+            createSplashFireworks();
+            
+            // Menyembunyikan halaman splash dan menampilkan halaman utama
+            splashPage.style.opacity = '0';
+            splashPage.style.visibility = 'hidden';
+            birthdayPage.classList.add('active');
+            
+            // Memutar musik dengan penanganan error
+            const playPromise = birthdayMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    // Autoplay berhasil
+                    isMusicPlaying = true;
+                    updateMusicControl();
+                })
+                .catch(error => {
+                    // Autoplay diblokir, tampilkan tombol play
+                    console.log("Audio play failed:", error);
+                    isMusicPlaying = false;
+                    updateMusicControl();
+                    
+                    // Tambahkan notifikasi untuk mengaktifkan audio
+                    const audioNotification = document.createElement('div');
+                    audioNotification.style.position = 'fixed';
+                    audioNotification.style.bottom = '80px';
+                    audioNotification.style.right = '20px';
+                    audioNotification.style.background = 'rgba(231, 84, 128, 0.9)';
+                    audioNotification.style.color = 'white';
+                    audioNotification.style.padding = '10px 15px';
+                    audioNotification.style.borderRadius = '10px';
+                    audioNotification.style.fontSize = '0.9rem';
+                    audioNotification.style.zIndex = '1000';
+                    audioNotification.textContent = 'Klik ikon speaker untuk memutar musik';
+                    
+                    document.body.appendChild(audioNotification);
+                    
+                    // Hapus notifikasi setelah 5 detik
+                    setTimeout(() => {
+                        audioNotification.remove();
+                    }, 5000);
+                });
+            }
+            
+            // Membuat efek bintang berkedip
+            createTwinklingStars();
+            
+            // Membuat efek khusus untuk setiap section
+            createShootingStars();
+            createSprinkles();
+            createBubbles();
+            createPolaroids();
+            createLeaves();
+            createSparks();
+            createFireflies();
+            
+            // Membuat efek sparkle
+            createSparkles();
+            
+            // Membuat efek kembang api
+            createFireworks();
+            
+            // Scroll ke atas halaman
+            window.scrollTo(0, 0);
+            
+            // Mengaktifkan animasi scroll
+            observeElements();
+        });
+        
+        // Event listener untuk kontrol musik
+        musicControl.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                birthdayMusic.pause();
+                isMusicPlaying = false;
+            } else {
+                birthdayMusic.play().catch(e => console.log("Audio play failed:", e));
+                isMusicPlaying = true;
+            }
+            updateMusicControl();
+        });
+        
+        function updateMusicControl() {
+            musicControl.innerHTML = isMusicPlaying ? '🔊' : '🔇';
+        }
+        
+        // Carousel functionality
+        function updateCarousel() {
+            carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update indicators
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+        
+        // Event listeners for carousel
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        
+        // Indicator click event
+        indicators.forEach(indicator => {
+            indicator.addEventListener('click', function() {
+                currentSlide = parseInt(this.getAttribute('data-slide'));
+                updateCarousel();
+            });
+        });
+        
+        // Touch events for mobile swipe
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        carouselInner.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        carouselInner.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + 50) {
+                prevSlide();
+            }
+        }
+        
+        // Auto slide carousel
+        setInterval(nextSlide, 5000);
+        
+        // Animasi scroll
+        function observeElements() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // Mengamati semua elemen dengan kelas animasi
+            document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .zoom-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+        
+        function createSplashStars() {
+            // Create 50 stars randomly positioned
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.classList.add('splash-star');
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                
+                // Random size
+                const size = Math.random() * 15 + 5; // 5-20px
+                
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Random animation delay
+                const delay = Math.random() * 3;
+                star.style.animationDelay = `${delay}s`;
+                
+                splashStars.appendChild(star);
+            }
+        }
+        
+        function createSplashFireworks() {
+            // Create multiple fireworks at different positions
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createSingleSplashFirework();
+                }, i * 300);
+            }
+        }
+        
+        function createSingleSplashFirework() {
+            const colors = ['#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', '#ff9ff3', '#54a0ff', '#e75480'];
+            const firework = document.createElement('div');
+            firework.classList.add('splash-firework');
+            
+            // Random position
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight * 0.5; // Only in upper half
+            
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+            
+            document.body.appendChild(firework);
+            
+            // Create explosion particles
+            setTimeout(() => {
+                const particleCount = 100; // More particles for meriah effect
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('splash-firework-particle');
+                    
+                    // Set color
+                    particle.style.background = color;
+                    particle.style.boxShadow = `0 0 6px ${color}`;
+                    
+                    // Position at firework center
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    
+                    // Random direction
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 150 + 100; // 100-250px for more spread
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+                    
+                    particle.style.setProperty('--tx', `${tx}px`);
+                    particle.style.setProperty('--ty', `${ty}px`);
+                    
+                    // Random size
+                    const size = Math.random() * 6 + 2; // 2-8px
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    document.body.appendChild(particle);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 1500);
+                }
+                
+                // Remove firework
+                firework.remove();
+            }, 500);
+        }
+        
+        function createTwinklingStars() {
+            // Create 50 stars randomly positioned
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                
+                // Random size
+                const size = Math.random() * 15 + 5; // 5-20px
+                
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Random animation delay
+                const delay = Math.random() * 3;
+                star.style.animationDelay = `${delay}s`;
+                
+                twinklingStars.appendChild(star);
+            }
+        }
+        
+        function createShootingStars() {
+            // Create shooting stars periodically
+            setInterval(() => {
+                if (Math.random() > 0.8) { // 20% chance
+                    const shootingStar = document.createElement('div');
+                    shootingStar.classList.add('shooting-star');
+                    
+                    // Random position
+                    const left = Math.random() * 100;
+                    const top = Math.random() * 50;
+                    
+                    shootingStar.style.left = `${left}%`;
+                    shootingStar.style.top = `${top}%`;
+                    
+                    heroSection.appendChild(shootingStar);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        shootingStar.remove();
+                    }, 3000);
+                }
+            }, 2000);
+        }
+        
+        function createSprinkles() {
+            // Create sprinkles periodically
+            setInterval(() => {
+                const sprinkle = document.createElement('div');
+                sprinkle.classList.add('sprinkle');
+                
+                // Random color
+                const colors = ['#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', '#ff9ff3', '#54a0ff'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                sprinkle.style.background = color;
+                
+                // Random position
+                const left = Math.random() * 100;
+                sprinkle.style.left = `${left}%`;
+                
+                // Random animation duration
+                const duration = Math.random() * 5 + 5; // 5-10 seconds
+                sprinkle.style.animationDuration = `${duration}s`;
+                
+                cakeSection.appendChild(sprinkle);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    sprinkle.remove();
+                }, duration * 1000);
+            }, 300);
+        }
+        
+        function createBubbles() {
+            // Create bubbles periodically
+            setInterval(() => {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                // Random size
+                const size = Math.random() * 30 + 10; // 10-40px
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                
+                // Random position
+                const left = Math.random() * 100;
+                bubble.style.left = `${left}%`;
+                
+                // Random animation duration
+                const duration = Math.random() * 10 + 10; // 10-20 seconds
+                bubble.style.animationDuration = `${duration}s`;
+                
+                messageSection.appendChild(bubble);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    bubble.remove();
+                }, duration * 1000);
+            }, 500);
+        }
+        
+        function createPolaroids() {
+            // Create polaroids periodically
+            setInterval(() => {
+                const polaroid = document.createElement('div');
+                polaroid.classList.add('polaroid');
+                
+                // Random rotation
+                const rotation = Math.random() * 30 - 15; // -15 to 15 degrees
+                polaroid.style.setProperty('--rotate', `${rotation}deg`);
+                
+                // Create image inside polaroid
+                const img = document.createElement('img');
+                const seed = Math.random().toString(36).substring(7);
+                img.src = `https://picsum.photos/seed/${seed}/100/80.jpg`;
+                polaroid.appendChild(img);
+                
+                // Random position
+                const left = Math.random() * 100;
+                polaroid.style.left = `${left}%`;
+                
+                // Random animation duration
+                const duration = Math.random() * 10 + 15; // 15-25 seconds
+                polaroid.style.animationDuration = `${duration}s`;
+                
+                gallerySection.appendChild(polaroid);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    polaroid.remove();
+                }, duration * 1000);
+            }, 1000);
+        }
+        
+        function createLeaves() {
+            // Create leaves periodically
+            setInterval(() => {
+                const leaf = document.createElement('div');
+                leaf.classList.add('leaf');
+                
+                // Random color
+                const colors = ['#ff6b6b', '#feca57', '#ff9ff3', '#54a0ff', '#1dd1a1'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                leaf.style.background = color;
+                
+                // Random position
+                const left = Math.random() * 100;
+                leaf.style.left = `${left}%`;
+                
+                // Random animation duration
+                const duration = Math.random() * 5 + 5; // 5-10 seconds
+                leaf.style.animationDuration = `${duration}s`;
+                
+                wishesSection.appendChild(leaf);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    leaf.remove();
+                }, duration * 1000);
+            }, 400);
+        }
+        
+        function createSparks() {
+            // Create sparks periodically
+            setInterval(() => {
+                const spark = document.createElement('div');
+                spark.classList.add('spark');
+                
+                // Random position
+                const centerX = Math.random() * window.innerWidth;
+                const centerY = Math.random() * window.innerHeight * 0.5;
+                
+                spark.style.left = `${centerX}px`;
+                spark.style.top = `${centerY}px`;
+                
+                // Random direction
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 100 + 50;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                spark.style.setProperty('--tx', `${tx}px`);
+                spark.style.setProperty('--ty', `${ty}px`);
+                
+                // Random animation duration
+                const duration = Math.random() * 1 + 0.5; // 0.5-1.5 seconds
+                spark.style.animationDuration = `${duration}s`;
+                
+                celebrationSection.appendChild(spark);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    spark.remove();
+                }, duration * 1000);
+            }, 200);
+        }
+        
+        function createFireflies() {
+            // Create fireflies periodically
+            setInterval(() => {
+                const firefly = document.createElement('div');
+                firefly.classList.add('firefly');
+                
+                // Random position
+                const startX = Math.random() * window.innerWidth;
+                const startY = Math.random() * window.innerHeight;
+                
+                firefly.style.left = `${startX}px`;
+                firefly.style.top = `${startY}px`;
+                
+                // Random movement
+                const tx = (Math.random() - 0.5) * 200;
+                const ty = (Math.random() - 0.5) * 200;
+                
+                firefly.style.setProperty('--tx', `${tx}px`);
+                firefly.style.setProperty('--ty', `${ty}px`);
+                
+                // Random animation duration
+                const duration = Math.random() * 5 + 5; // 5-10 seconds
+                firefly.style.animationDuration = `${duration}s`;
+                
+                footer.appendChild(firefly);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    firefly.remove();
+                }, duration * 1000);
+            }, 1000);
+        }
+        
+        function createSparkles() {
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle-effect');
+                
+                // Random position
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                
+                sparkle.style.left = `${x}px`;
+                sparkle.style.top = `${y}px`;
+                
+                // Random movement
+                const moveX = (Math.random() - 0.5) * 100;
+                const moveY = (Math.random() - 0.5) * 100;
+                
+                sparkle.style.setProperty('--x', `${moveX}px`);
+                sparkle.style.setProperty('--y', `${moveY}px`);
+                
+                // Random color
+                const colors = ['#ffde59', '#ff9d00', '#ff5e00', '#e75480', '#ff6b6b', '#48dbfb', '#1dd1a1'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                sparkle.style.background = color;
+                sparkle.style.boxShadow = `0 0 10px ${color}`;
+                
+                // Random animation delay
+                const delay = Math.random() * 2;
+                sparkle.style.animationDelay = `${delay}s`;
+                
+                document.body.appendChild(sparkle);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 3000);
+            }, 300);
+        }
+        
+        function createFireworks() {
+            // Create fireworks periodically
+            setInterval(() => {
+                if (Math.random() > 0.7) { // 30% chance to create a firework
+                    createFirework();
+                }
+            }, 2000);
+        }
+        
+        function createFirework() {
+            const colors = ['#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', '#ff9ff3', '#54a0ff', '#e75480'];
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            
+            // Random position
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight * 0.5; // Only in upper half
+            
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+            
+            document.body.appendChild(firework);
+            
+            // Create explosion particles
+            setTimeout(() => {
+                const particleCount = 50;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('firework-particle');
+                    
+                    // Set color
+                    particle.style.background = color;
+                    particle.style.boxShadow = `0 0 6px ${color}`;
+                    
+                    // Position at firework center
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    
+                    // Random direction
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 100 + 50;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+                    
+                    particle.style.setProperty('--tx', `${tx}px`);
+                    particle.style.setProperty('--ty', `${ty}px`);
+                    
+                    document.body.appendChild(particle);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 1500);
+                }
+                
+                // Remove firework
+                firework.remove();
+            }, 500);
+        }
+        
+        function celebrate() {
+            // Membuat efek konfeti
+            for (let i = 0; i < 100; i++) {
+                createConfetti();
+            }
+            
+            // Membuat lebih banyak balon
+            for (let i = 0; i < 20; i++) {
+                createSpecialBalloon();
+            }
+            
+            // Membuat hujan emoji
+            createEmojiRain();
+            
+            // Membuat kembang api ekstra
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createFirework(), i * 300);
+            }
+            
+            // Memunculkan popup khusus
+            showBirthdayMessage();
+        }
+        
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = Math.random() * 100 + '%';
+            confetti.style.background = getRandomColor();
+            
+            // Bentuk acak
+            const shape = Math.random() > 0.5 ? 'circle' : 'square';
+            if (shape === 'circle') {
+                confetti.style.borderRadius = '50%';
+            } else {
+                confetti.style.borderRadius = '0';
+            }
+            
+            // Ukuran acak
+            const size = Math.random() * 10 + 5;
+            confetti.style.width = size + 'px';
+            confetti.style.height = size + 'px';
+            
+            document.body.appendChild(confetti);
+            
+            // Animasi
+            confetti.style.opacity = '1';
+            confetti.style.animation = 'confettiFall 3s forwards';
+            confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+            
+            // Hapus setelah animasi
+            setTimeout(() => {
+                confetti.remove();
+            }, 3000);
+        }
+        
+        function createSpecialBalloon() {
+            const balloon = document.createElement('div');
+            balloon.style.position = 'fixed';
+            balloon.style.width = '60px';
+            balloon.style.height = '80px';
+            balloon.style.borderRadius = '50%';
+            balloon.style.bottom = '-100px';
+            balloon.style.left = Math.random() * 100 + '%';
+            balloon.style.zIndex = '50';
+            balloon.style.animation = 'floatUp 8s linear forwards';
+            
+            // Random color
+            const colors = ['#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', '#ff9ff3', '#54a0ff'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.background = color;
+            balloon.style.boxShadow = 'inset -5px -5px 10px rgba(0, 0, 0, 0.1)';
+            
+            // Create string
+            const string = document.createElement('div');
+            string.style.position = 'absolute';
+            string.style.width = '2px';
+            string.style.height = '100px';
+            string.style.background = color;
+            string.style.bottom = '-80px';
+            string.style.left = '50%';
+            string.style.transform = 'translateX(-50%)';
+            balloon.appendChild(string);
+            
+            document.body.appendChild(balloon);
+            
+            // Remove after animation
+            setTimeout(() => {
+                balloon.remove();
+            }, 8000);
+        }
+        
+        function createEmojiRain() {
+            const emojis = ['🎉', '🎊', '🎈', '🎂', '🎁', '🥳', '🌟', '✨', '💖', '🎀'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'emoji-rain';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * 100 + '%';
+                    emoji.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    
+                    document.body.appendChild(emoji);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        emoji.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+        
+        function getRandomColor() {
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', 
+                           '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50',
+                           '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800',
+                           '#ff5722', '#795548', '#9e9e9e', '#607d8b'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        function showBirthdayMessage() {
+            // Membuat popup kustom
+            const popup = document.createElement('div');
+            popup.style.position = 'fixed';
+            popup.style.top = '50%';
+            popup.style.left = '50%';
+            popup.style.transform = 'translate(-50%, -50%)';
+            popup.style.background = 'linear-gradient(45deg, #ff9a9e, #fad0c4)';
+            popup.style.padding = '40px';
+            popup.style.borderRadius = '20px';
+            popup.style.boxShadow = '0 15px 35px rgba(0,0,0,0.3)';
+            popup.style.textAlign = 'center';
+            popup.style.zIndex = '1000';
+            popup.style.animation = 'fadeInUp 0.5s ease';
+            popup.style.maxWidth = '80%';
+            popup.style.border = '5px solid #e75480';
+            
+            popup.innerHTML = `
+                <h2 style="color: #e75480; margin-bottom: 20px; font-size: 2.2rem;">🎉 Ucapan Spesial Untuk Mas Hasan 🎉</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 25px; line-height: 1.6;">
+                    Semoga di usia Mas Hasan yang baru ini, Mas Hasan selalu diberkahi dengan kesehatan, 
+                    kebahagiaan, dan kesuksesan dalam setiap langkah Mas Hasan. Mas Hasan adalah orang yang spesial 
+                    dan layak mendapatkan yang terbaik dalam hidup!
+                </p>
+                <button id="closePopup" style="background: #e75480; color: white; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1.1rem; font-weight: bold;">Terima Kasih</button>
+            `;
+            
+            document.body.appendChild(popup);
+            
+            // Menutup popup
+            document.getElementById('closePopup').addEventListener('click', () => {
+                popup.style.animation = 'fadeInUp 0.5s ease reverse';
+                setTimeout(() => {
+                    popup.remove();
+                }, 500);
+            });
+        }
+        
+        // Event listener untuk tombol celebrate
+        celebrateBtn.addEventListener('click', celebrate);
+        
+        // Smooth scrolling untuk anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Inisialisasi efek bintang di halaman splash
+        window.addEventListener('load', function() {
+            createSplashStars();
+        });
+    </script>
+</body>
+</html>
